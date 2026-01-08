@@ -1,37 +1,57 @@
-# smart-patrol-uav
-
-#### 介绍
 # 智巡低空巡查平台（Smart Patrol Low-Altitude Platform）
 
-#### 软件架构
-软件架构说明
+这是一个面向大疆无人机生态的低空巡查平台，支持 **DJI Dock 2 / Dock 3** 设备接入，提供任务调度、遥测展示、智能分析与告警闭环等功能。
 
+## 项目简介
 
-#### 安装教程
+本项目实现了一个无人机智能巡查平台，通过集成 DJI Dock 设备与 AI 推理服务，提供全面的巡查任务管理、设备状态监控、实时遥测展示、告警与处置闭环功能。平台基于 Java（Spring Boot）实现，前端使用 Vue3，支持多终端协同（PC/移动端）。  
+**核心能力：**
+- 设备接入与资产管理
+- 任务调度与执行状态管理
+- 智能分析与告警推送（AI 识别）
+- 媒体流与回放管理
+- 数据统计与报表生成
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+## 功能模块
 
-#### 使用说明
+### 1. 设备管理（Fleet）
+- 设备接入与注册
+- 设备状态与实时监控
+- 设备数据与任务关联
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+### 2. 任务管理（Mission）
+- 任务创建与调度
+- 任务执行状态回传
+- 任务统计与管理
 
-#### 参与贡献
+### 3. 遥测与态势（Telemetry）
+- 实时遥测数据展示（位置、电量、状态）
+- 任务轨迹回放与历史数据查询
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+### 4. 智能分析与告警（AI）
+- AI 视频流分析与异常检测
+- 基于规则与模型的告警推送
+- 告警确认、处理与关闭
 
+### 5. 报表与统计（Report）
+- 数据统计：任务完成率、设备使用情况、告警统计等
+- 可视化报表与趋势图
 
-#### 特技
+## 技术栈
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+- **Backend**: Spring Boot 3
+- **Messaging**: Kafka / RocketMQ
+- **Database**: PostgreSQL / TimescaleDB
+- **AI**: Python (FastAPI + TensorFlow / ONNX)
+- **Cloud API**: DJI Cloud API (MQTT / HTTP)
+
+## 快速开始（Development）
+
+1. **准备环境**：
+   - Docker / Docker Compose
+   - JDK 17+
+   - Node.js（如果需要前端）
+  
+2. **启动基础服务**：
+   ```bash
+   docker compose up -d postgres redis minio mq media
