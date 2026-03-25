@@ -1,0 +1,9 @@
+package com.smartpatrol.mqtt.infrastructure;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.smartpatrol.mqtt.domain.MqttHmsAlert;
+import org.apache.ibatis.annotations.Mapper;
+
+@Mapper
+public interface MqttHmsAlertMapper extends BaseMapper<MqttHmsAlert> {
+}

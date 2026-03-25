@@ -12,6 +12,11 @@ public class NoopCloudMqttClient implements CloudMqttClient {
     private volatile String lastError;
 
     @Override
+    public void setMessageHandler(CloudMqttMessageHandler messageHandler) {
+        // noop
+    }
+
+    @Override
     public void connect(CloudAdapterProperties.Mqtt config) {
         log.info("Cloud MQTT client is not configured. brokerUrl={}, clientId={}",
             config == null ? null : config.getBrokerUrl(),

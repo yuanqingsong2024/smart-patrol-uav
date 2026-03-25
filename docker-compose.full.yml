@@ -1,0 +1,142 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: smart-patrol-postgres
+    environment:
+      POSTGRES_DB: smart_patrol
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "15432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d smart_patrol"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./docker/init/01-mvp-schema.sql:/docker-entrypoint-initdb.d/01-mvp-schema.sql:ro
+      - ./docker/init/02-auth-schema.sql:/docker-entrypoint-initdb.d/02-auth-schema.sql:ro
+
+  redis:
+    image: redis:7
+    container_name: smart-patrol-redis
+    ports:
+      - "16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+  zookeeper:
+    image: bitnami/zookeeper:3.9
+    container_name: smart-patrol-zookeeper
+    environment:
+      ALLOW_ANONYMOUS_LOGIN: "yes"
+    ports:
+      - "12181:2181"
+
+  kafka:
+    image: bitnami/kafka:3.6
+    container_name: smart-patrol-kafka
+    environment:
+      KAFKA_CFG_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_CFG_LISTENERS: PLAINTEXT://:9092
+      KAFKA_CFG_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      ALLOW_PLAINTEXT_LISTENER: "yes"
+    ports:
+      - "19092:9092"
+    depends_on:
+      - zookeeper
+
+  minio:
+    image: minio/minio:RELEASE.2024-12-13T07-00-34Z
+    container_name: smart-patrol-minio
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio123
+    command: server /data --console-address ":9001"
+    ports:
+      - "19000:9000"
+      - "19001:9001"
+    volumes:
+      - minio_data:/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/platform/Dockerfile
+    container_name: smart-patrol-backend
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: smart_patrol
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      MEDIA_PREVIEW_SECRET: smart-patrol-preview-secret
+      MEDIA_CALLBACK_SECRET: smart-patrol-callback-secret
+      DJI_APP_ID: ${DJI_APP_ID:-}
+      DJI_APP_KEY: ${DJI_APP_KEY:-}
+      DJI_APP_SECRET: ${DJI_APP_SECRET:-}
+      DJI_APP_LICENSE: ${DJI_APP_LICENSE:-}
+      DJI_HTTP_BASE_URL: ${DJI_HTTP_BASE_URL:-}
+      DJI_HTTP_CONNECT_TIMEOUT_SECONDS: ${DJI_HTTP_CONNECT_TIMEOUT_SECONDS:-10}
+      DJI_HTTP_REQUEST_TIMEOUT_SECONDS: ${DJI_HTTP_REQUEST_TIMEOUT_SECONDS:-15}
+      DJI_MQTT_ENABLED: ${DJI_MQTT_ENABLED:-false}
+      DJI_MQTT_BROKER_URL: ${DJI_MQTT_BROKER_URL:-}
+      DJI_MQTT_CLIENT_ID: ${DJI_MQTT_CLIENT_ID:-}
+      DJI_MQTT_USERNAME: ${DJI_MQTT_USERNAME:-}
+      DJI_MQTT_PASSWORD: ${DJI_MQTT_PASSWORD:-}
+      DJI_MQTT_DEFAULT_TOPICS: ${DJI_MQTT_DEFAULT_TOPICS:-}
+      DJI_MQTT_SSL: ${DJI_MQTT_SSL:-true}
+      DJI_MQTT_KEEP_ALIVE_SECONDS: ${DJI_MQTT_KEEP_ALIVE_SECONDS:-60}
+      DJI_MQTT_QOS: ${DJI_MQTT_QOS:-1}
+      DJI_MQTT_CLEAN_SESSION: ${DJI_MQTT_CLEAN_SESSION:-true}
+      DJI_MQTT_RECONNECT_INITIAL_SECONDS: ${DJI_MQTT_RECONNECT_INITIAL_SECONDS:-2}
+      DJI_MQTT_RECONNECT_MAX_SECONDS: ${DJI_MQTT_RECONNECT_MAX_SECONDS:-30}
+      DJI_MQTT_RECONNECT_MULTIPLIER: ${DJI_MQTT_RECONNECT_MULTIPLIER:-2.0}
+      PORT: 8080
+    ports:
+      - "18080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep UP >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      minio:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: smart-patrol-frontend
+    ports:
+      - "15173:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pg_data:
+  minio_data:

@@ -1,7 +1,9 @@
 package com.smartpatrol.cloud.application;
 
 import org.eclipse.paho.client.mqttv3.IMqttToken;
+import org.eclipse.paho.client.mqttv3.IMqttDeliveryToken;
 import org.eclipse.paho.client.mqttv3.MqttAsyncClient;
+import org.eclipse.paho.client.mqttv3.MqttCallback;
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 import org.eclipse.paho.client.mqttv3.MqttException;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
@@ -22,6 +24,12 @@ public class PahoCloudMqttClient implements CloudMqttClient {
     private volatile MqttAsyncClient client;
     private volatile CloudAdapterProperties.Mqtt config;
     private volatile String lastError;
+    private volatile CloudMqttMessageHandler messageHandler;
+
+    @Override
+    public void setMessageHandler(CloudMqttMessageHandler messageHandler) {
+        this.messageHandler = messageHandler;
+    }
 
     @Override
     public synchronized void connect(CloudAdapterProperties.Mqtt config) {
@@ -43,6 +51,7 @@ public class PahoCloudMqttClient implements CloudMqttClient {
                 clientId = "smart-patrol-" + UUID.randomUUID();
             }
             client = new MqttAsyncClient(config.getBrokerUrl(), clientId, new MemoryPersistence());
+            client.setCallback(buildCallback());
             MqttConnectOptions options = buildOptions(config);
             IMqttToken token = client.connect(options);
             token.waitForCompletion();
@@ -112,6 +121,35 @@ public class PahoCloudMqttClient implements CloudMqttClient {
     @Override
     public String getLastError() {
         return lastError;
+    }
+
+    private MqttCallback buildCallback() {
+        return new MqttCallback() {
+            @Override
+            public void connectionLost(Throwable cause) {
+                lastError = cause == null ? "MQTT connection lost" : cause.getMessage();
+                if (cause != null) {
+                    log.warn("Cloud MQTT connection lost", cause);
+                } else {
+                    log.warn("Cloud MQTT connection lost");
+                }
+            }
+
+            @Override
+            public void messageArrived(String topic, MqttMessage message) {
+                CloudMqttMessageHandler handler = messageHandler;
+                if (handler == null) {
+                    return;
+                }
+                byte[] payload = message == null ? new byte[0] : message.getPayload();
+                handler.onMessage(topic, payload == null ? new byte[0] : payload);
+            }
+
+            @Override
+            public void deliveryComplete(IMqttDeliveryToken token) {
+                // 发布回执当前不额外处理
+            }
+        };
     }
 
     private MqttConnectOptions buildOptions(CloudAdapterProperties.Mqtt config) {

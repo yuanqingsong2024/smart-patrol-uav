@@ -1,0 +1,25 @@
+{
+  "name": "smart-patrol-uav-ops",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "ops:run": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-all.ps1",
+    "ops:run:mini": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-all.ps1 mini",
+    "ops:run:full": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-all.ps1 full",
+    "ops:deploy": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-all.ps1",
+    "ops:deploy:mini": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-all.ps1 mini",
+    "ops:deploy:full": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-all.ps1 full",
+    "ops:check": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-deploy.ps1",
+    "ops:check:mini": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-deploy.ps1 mini",
+    "ops:check:full": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-deploy.ps1 full",
+    "ops:smoke": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/smoke-all.ps1",
+    "ops:smoke:mini": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/smoke-all.ps1 mini",
+    "ops:smoke:full": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/smoke-all.ps1 full",
+    "ops:smoke:dji-p0": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dji-p0-live-smoke.ps1",
+    "ops:smoke:task-command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/task-command-e2e-smoke.ps1",
+    "ops:smoke:task-monitoring": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/task-monitoring-e2e-smoke.ps1",
+    "ops:cleanup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/cleanup-all.ps1",
+    "ops:cleanup:mini": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/cleanup-all.ps1 mini",
+    "ops:cleanup:full": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/cleanup-all.ps1 full"
+  }
+}

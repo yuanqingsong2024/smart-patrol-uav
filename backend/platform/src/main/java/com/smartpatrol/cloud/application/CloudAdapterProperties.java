@@ -106,6 +106,7 @@ public class CloudAdapterProperties {
         private String clientId;
         private String username;
         private String password;
+        private String defaultTopics;
         private boolean ssl = true;
         private int keepAliveSeconds = 60;
         private int qos = 1;
@@ -152,6 +153,14 @@ public class CloudAdapterProperties {
 
         public void setPassword(String password) {
             this.password = password;
+        }
+
+        public String getDefaultTopics() {
+            return defaultTopics;
+        }
+
+        public void setDefaultTopics(String defaultTopics) {
+            this.defaultTopics = defaultTopics;
         }
 
         public boolean isSsl() {

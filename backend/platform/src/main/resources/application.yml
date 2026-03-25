@@ -5,10 +5,6 @@ spring:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:smart_patrol}
     username: ${DB_USER:postgres}
     password: ${DB_PASSWORD:postgres}
-  jpa:
-    hibernate:
-      ddl-auto: none
-    open-in-view: false
   data:
     redis:
       host: ${REDIS_HOST:localhost}
@@ -19,8 +15,122 @@ spring:
 server:
   port: ${PORT:8080}
 
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
 management:
   endpoints:
     web:
       exposure:
         include: health,info,prometheus
+
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  timeout: 7200
+  active-timeout: 3600
+  is-concurrent: true
+  is-share: false
+
+system:
+  version: ${APP_VERSION:0.1.0}
+  release-date: ${APP_RELEASE_DATE:2026-01-27}
+  description: ${APP_DESCRIPTION:Smart Patrol UAV}
+  releases:
+    - version: 0.1.0
+      date: 2026-01-27
+      notes: MVP 初版发布
+
+mqtt:
+  client:
+    enabled: ${MQTT_CLIENT_ENABLED:false}
+    broker-url: ${MQTT_CLIENT_BROKER_URL:}
+    client-id: ${MQTT_CLIENT_ID:}
+    username: ${MQTT_CLIENT_USERNAME:}
+    password: ${MQTT_CLIENT_PASSWORD:}
+    qos: ${MQTT_CLIENT_QOS:1}
+    clean-session: ${MQTT_CLIENT_CLEAN_SESSION:true}
+    keep-alive-seconds: ${MQTT_CLIENT_KEEP_ALIVE_SECONDS:60}
+    default-topics: ${MQTT_CLIENT_DEFAULT_TOPICS:}
+  fileupload:
+    bucket: ${MQTT_FILEUPLOAD_BUCKET:}
+    endpoint: ${MQTT_FILEUPLOAD_ENDPOINT:}
+    provider: ${MQTT_FILEUPLOAD_PROVIDER:minio}
+    access-key-id: ${MQTT_FILEUPLOAD_ACCESS_KEY_ID:}
+    access-key-secret: ${MQTT_FILEUPLOAD_ACCESS_KEY_SECRET:}
+    session-token: ${MQTT_FILEUPLOAD_SESSION_TOKEN:}
+    media-modules: ${MQTT_FILEUPLOAD_MEDIA_MODULES:0}
+    media-type: ${MQTT_FILEUPLOAD_MEDIA_TYPE:DOCK_MEDIA}
+    retry:
+      max: ${MQTT_FILEUPLOAD_RETRY_MAX:2}
+      idle-seconds: ${MQTT_FILEUPLOAD_RETRY_IDLE_SECONDS:600}
+
+cloud:
+  adapter:
+    enabled: ${CLOUD_ADAPTER_ENABLED:false}
+    credentials:
+      app-id: ${DJI_APP_ID:}
+      app-key: ${DJI_APP_KEY:}
+      app-secret: ${DJI_APP_SECRET:}
+      app-license: ${DJI_APP_LICENSE:}
+    http:
+      base-url: ${DJI_CLOUD_BASE_URL:}
+      connect-timeout-seconds: ${DJI_HTTP_CONNECT_TIMEOUT_SECONDS:10}
+      request-timeout-seconds: ${DJI_HTTP_REQUEST_TIMEOUT_SECONDS:15}
+    mqtt:
+      enabled: ${DJI_MQTT_ENABLED:false}
+      broker-url: ${DJI_MQTT_BROKER_URL:}
+      client-id: ${DJI_MQTT_CLIENT_ID:}
+      username: ${DJI_MQTT_USERNAME:}
+      password: ${DJI_MQTT_PASSWORD:}
+      default-topics: ${DJI_MQTT_DEFAULT_TOPICS:}
+      ssl: ${DJI_MQTT_SSL:true}
+      keep-alive-seconds: ${DJI_MQTT_KEEP_ALIVE_SECONDS:60}
+      qos: ${DJI_MQTT_QOS:1}
+      clean-session: ${DJI_MQTT_CLEAN_SESSION:true}
+      reconnect-initial-seconds: ${DJI_MQTT_RECONNECT_INITIAL_SECONDS:2}
+      reconnect-max-seconds: ${DJI_MQTT_RECONNECT_MAX_SECONDS:30}
+      reconnect-multiplier: ${DJI_MQTT_RECONNECT_MULTIPLIER:2.0}
+
+realtime:
+  gateway:
+    auth-required: ${REALTIME_GATEWAY_AUTH_REQUIRED:true}
+    max-subscriptions: ${REALTIME_GATEWAY_MAX_SUBSCRIPTIONS:20}
+    max-messages-per-second: ${REALTIME_GATEWAY_MAX_MESSAGES_PER_SECOND:20}
+    backlog-size: ${REALTIME_GATEWAY_BACKLOG_SIZE:200}
+    alert-suppression-seconds: ${REALTIME_GATEWAY_ALERT_SUPPRESSION_SECONDS:5}
+
+audit:
+  logs:
+    retention-days: ${AUDIT_LOG_RETENTION_DAYS:180}
+    mask-ip: ${AUDIT_LOG_MASK_IP:true}
+    login-failure-threshold: ${AUDIT_LOGIN_FAILURE_THRESHOLD:5}
+    login-failure-window-minutes: ${AUDIT_LOGIN_FAILURE_WINDOW_MINUTES:10}
+    alert-on-login-failure: ${AUDIT_LOGIN_FAILURE_ALERT:true}
+
+dashboard:
+  cache-enabled: ${DASHBOARD_CACHE_ENABLED:true}
+  metrics-cache-ttl-seconds: ${DASHBOARD_METRICS_CACHE_TTL_SECONDS:15}
+
+algorithm:
+  alert:
+    templates:
+      - code: heartbeat_timeout
+        name: 心跳超时
+        level: HIGH
+        reason: 实例心跳超时
+      - code: runtime_error
+        name: 运行异常
+        level: HIGH
+        reason: 实例运行异常
+      - code: heartbeat_missing
+        name: 心跳缺失
+        level: MEDIUM
+        reason: 实例未上报心跳
+
+report:
+  default-window-days: ${REPORT_DEFAULT_WINDOW_DAYS:7}
+  cache-ttl-seconds: ${REPORT_CACHE_TTL_SECONDS:30}
+  cache-enabled: ${REPORT_CACHE_ENABLED:true}
+  export-max-rows: ${REPORT_EXPORT_MAX_ROWS:5000}
