@@ -1,24 +1,27 @@
 package com.smartpatrol.fleet.domain;
 
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.smartpatrol.shared.domain.BaseEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.Table;
+import java.time.Instant;
 
-@Entity
-@Table(name = "fleet_device")
+@TableName("fleet_device")
 public class Device extends BaseEntity {
-    @Column(nullable = false, unique = true)
+    @TableField("serial_number")
     private String serialNumber;
 
     private String name;
 
-    @Enumerated(EnumType.STRING)
     private DeviceStatus status = DeviceStatus.OFFLINE;
 
+    @TableField("battery_level")
     private Integer batteryLevel;
+
+    @TableField("health_status")
+    private String healthStatus;
+
+    @TableField("last_seen_at")
+    private Instant lastSeenAt;
 
     public String getSerialNumber() {
         return serialNumber;
@@ -50,5 +53,21 @@ public class Device extends BaseEntity {
 
     public void setBatteryLevel(Integer batteryLevel) {
         this.batteryLevel = batteryLevel;
+    }
+
+    public String getHealthStatus() {
+        return healthStatus;
+    }
+
+    public void setHealthStatus(String healthStatus) {
+        this.healthStatus = healthStatus;
+    }
+
+    public Instant getLastSeenAt() {
+        return lastSeenAt;
+    }
+
+    public void setLastSeenAt(Instant lastSeenAt) {
+        this.lastSeenAt = lastSeenAt;
     }
 }

@@ -47,11 +47,75 @@
 
 ## 快速开始（Development）
 
+> 推荐先看：`docs/QUICK_START.md`
+>
+> 如果你只想用一条命令完成部署、检查与 smoke 验收，直接执行：
+> ```bash
+> npm run ops:run:mini
+> ```
+> Windows：
+> ```powershell
+> npm run ops:run:mini
+> ```
+
+### 最常用命令
+
+```bash
+# 最小模式：前端 + 后端 + PostgreSQL + Redis
+npm run ops:run:mini
+
+# 完整模式：含 Kafka / MinIO 等依赖
+npm run ops:run:full
+
+# 只做健康检查
+npm run ops:check
+
+# 只做 smoke 验收
+npm run ops:smoke
+
+# 清理环境（保留卷）
+npm run ops:cleanup
+```
+
+### 前端页面验收
+
+如果你需要验证 Statistics 页面在“项目 / 区域接口返回空数组”时的空态提示与筛选禁用态，可执行前端验收命令：
+
+```bash
+cd frontend
+npm run verify:statistics-empty-hints
+```
+
+预期输出示例：
+
+```text
+{'project_hint_visible': True, 'org_hint_visible': True, 'project_select_disabled': True, 'org_select_disabled': True}
+```
+
+这表示：
+- 页面已显示“暂无项目数据，当前按全部项目展示。”
+- 页面已显示“暂无区域数据，当前按全区域展示。”
+- 项目与区域下拉均已进入禁用态
+
 1. **准备环境**：
    - Docker / Docker Compose
    - JDK 17+
    - Node.js（如果需要前端）
   
 2. **启动基础服务**：
-   ```bash
-   docker compose up -d postgres redis minio mq media
+    ```bash
+    # 最小闭环（推荐起步）
+    docker compose -f docker-compose.mini.yml up -d
+
+    # 完整环境（含 Kafka/MinIO 等）
+    docker compose -f docker-compose.full.yml up -d
+    ```
+
+3. **默认访问地址（mini / full 一致）**：
+   - 前端：`http://localhost:15173`
+   - 后端：`http://localhost:18080`
+   - 健康检查：`http://localhost:18080/actuator/health`
+
+4. **最小联调默认账号**：
+   - 推荐 smoke 账号：`superadmin / admin123`
+   - 如本地旧卷已保留历史数据，默认账号口令可能与初始化 SQL 不一致，请参考：`docs/LOGIN_TROUBLESHOOTING.md`

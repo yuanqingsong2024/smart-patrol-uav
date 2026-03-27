@@ -1,7 +1,14 @@
 package com.smartpatrol.fleet.domain;
 
-public enum DeviceStatus {
+import com.baomidou.mybatisplus.annotation.IEnum;
+
+public enum DeviceStatus implements IEnum<String> {
     ONLINE,
     OFFLINE,
-    MAINTENANCE
+    MAINTENANCE;
+
+    @Override
+    public String getValue() {
+        return name();
+    }
 }

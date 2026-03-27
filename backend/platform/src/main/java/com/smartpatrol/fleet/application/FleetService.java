@@ -1,21 +1,27 @@
 package com.smartpatrol.fleet.application;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.smartpatrol.fleet.domain.Device;
 import com.smartpatrol.fleet.domain.DeviceStatus;
-import com.smartpatrol.fleet.infrastructure.DeviceRepository;
+import com.smartpatrol.fleet.infrastructure.DeviceMapper;
 import org.springframework.stereotype.Service;
 
 @Service
 public class FleetService {
-    private final DeviceRepository deviceRepository;
+    private final DeviceMapper deviceMapper;
 
-    public FleetService(DeviceRepository deviceRepository) {
-        this.deviceRepository = deviceRepository;
+    public FleetService(DeviceMapper deviceMapper) {
+        this.deviceMapper = deviceMapper;
     }
 
     public FleetSummary getSummary() {
-        long total = deviceRepository.count();
-        long online = deviceRepository.countByStatus(DeviceStatus.ONLINE);
-        long offline = deviceRepository.countByStatus(DeviceStatus.OFFLINE);
+        long total = deviceMapper.selectCount(null);
+        long online = deviceMapper.selectCount(
+            new LambdaQueryWrapper<Device>().eq(Device::getStatus, DeviceStatus.ONLINE)
+        );
+        long offline = deviceMapper.selectCount(
+            new LambdaQueryWrapper<Device>().eq(Device::getStatus, DeviceStatus.OFFLINE)
+        );
         return new FleetSummary(total, online, offline);
     }
 }

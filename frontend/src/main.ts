@@ -1,18 +1,15 @@
 import { createApp } from "vue";
 import { createPinia } from "pinia";
-import { createRouter, createWebHistory } from "vue-router";
 import App from "./App.vue";
-import { routes } from "./router";
+import { router } from "./router";
+import { setupRouterGuards } from "./router/guards";
 import "./styles/main.css";
 
 const app = createApp(App);
+const pinia = createPinia();
 
-app.use(createPinia());
-app.use(
-  createRouter({
-    history: createWebHistory(),
-    routes
-  })
-);
+app.use(pinia);
+app.use(router);
+setupRouterGuards(router, pinia);
 
 app.mount("#app");

@@ -1212,3 +1212,20 @@ VALUES
   (15, 'DOCK-001', 'UAV-005', 'aircraft', 'backup', 1, 4, '0', 'v1', 'demo-secret-uav-005', 'nonce-uav-005', now() - interval '6 hours', now() - interval '12 days', now())
 ON CONFLICT (id) DO NOTHING;
 
+-- 将所有有种子数据的序列重置到已有最大值之后，避免自增主键冲突
+SELECT setval('fleet_dock_id_seq', (SELECT COALESCE(MAX(id), 1) FROM fleet_dock));
+SELECT setval('fleet_device_id_seq', (SELECT COALESCE(MAX(id), 1) FROM fleet_device));
+SELECT setval('fleet_device_asset_id_seq', (SELECT COALESCE(MAX(id), 1) FROM fleet_device_asset));
+SELECT setval('fleet_issue_id_seq', (SELECT COALESCE(MAX(id), 1) FROM fleet_issue));
+SELECT setval('personnel_pilot_id_seq', (SELECT COALESCE(MAX(id), 1) FROM personnel_pilot));
+SELECT setval('personnel_pilot_assignment_id_seq', (SELECT COALESCE(MAX(id), 1) FROM personnel_pilot_assignment));
+SELECT setval('plan_id_seq', (SELECT COALESCE(MAX(id), 1) FROM plan));
+SELECT setval('task_id_seq', (SELECT COALESCE(MAX(id), 1) FROM task));
+SELECT setval('route_id_seq', (SELECT COALESCE(MAX(id), 1) FROM route));
+SELECT setval('route_waypoint_id_seq', (SELECT COALESCE(MAX(id), 1) FROM route_waypoint));
+SELECT setval('system_org_id_seq', (SELECT COALESCE(MAX(id), 1) FROM system_org));
+SELECT setval('system_project_id_seq', (SELECT COALESCE(MAX(id), 1) FROM system_project));
+SELECT setval('mqtt_hms_alert_id_seq', (SELECT COALESCE(MAX(id), 1) FROM mqtt_hms_alert));
+SELECT setval('telemetry_record_id_seq', (SELECT COALESCE(MAX(id), 1) FROM telemetry_record));
+SELECT setval('report_inspection_id_seq', (SELECT COALESCE(MAX(id), 1) FROM report_inspection));
+

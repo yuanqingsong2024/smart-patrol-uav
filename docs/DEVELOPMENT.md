@@ -5,6 +5,55 @@
 
 ---
 
+## Docker Compose 启动
+
+```bash
+# 最小闭环（推荐起步）
+docker compose -f docker-compose.mini.yml up -d
+
+# 完整环境（含 Kafka/MinIO 等）
+docker compose -f docker-compose.full.yml up -d
+```
+
+```
+
+另见功能细化设计文档：`docs/FEATURE_DESIGN.md`
+另见功能开发任务清单：`docs/FEATURE_TASKS.md`
+另见里程碑与排期：`docs/FEATURE_MILESTONES.md`
+另见每周任务拆分：`docs/FEATURE_WEEKLY_TASKS.md`
+另见测试用例清单：`docs/FEATURE_TESTS.md`
+另见模块检查清单：`docs/FEATURE_CHECKLIST.md`
+另见计划管理详细拆解：`docs/PLAN_DETAIL.md`
+另见任务管理详细拆解：`docs/TASK_DETAIL.md`
+另见接口示例与字段字典：`docs/API_EXAMPLES.md`
+另见接口响应详细示例：`docs/API_RESPONSES_DETAIL.md`
+另见性能压测与容量预估：`docs/PERF_CAPACITY.md`
+另见设备管理详细拆解：`docs/DEVICE_DETAIL.md`
+另见资源/媒体库详细拆解：`docs/MEDIA_DETAIL.md`
+另见任务监控详细拆解：`docs/MONITOR_DETAIL.md`
+另见系统管理详细拆解：`docs/SYSTEM_DETAIL.md`
+另见客户管理详细拆解：`docs/CUSTOMER_DETAIL.md`
+另见人员设备详细拆解：`docs/PERSONNEL_DETAIL.md`
+另见算法管理详细拆解：`docs/ALGORITHM_DETAIL.md`
+另见航线预演详细拆解：`docs/ROUTE_SIM_DETAIL.md`
+另见个人中心详细拆解：`docs/PROFILE_DETAIL.md`
+另见数据库表设计：`docs/DB_SCHEMA.md`
+另见数据存储规划说明：`docs/DATA_STORAGE.md`
+另见数据保留与容量规划：`docs/DATA_RETENTION.md`
+另见 TimescaleDB 策略脚本：`docs/TIMESCALE_POLICY.sql`
+另见缓存与指标策略细化：`docs/CACHE_METRICS.md`
+另见备份与灾备策略：`docs/BACKUP_DR.md`
+另见错误码与异常规范：`docs/ERROR_CODES.md`
+另见错误码提示映射：`docs/ERROR_MAPPING.md`
+另见错误码返回示例：`docs/ERROR_EXAMPLES.md`
+另见权限矩阵：`docs/PERMISSIONS.md`
+另见监控与告警策略：`docs/OBSERVABILITY.md`
+另见数据库索引/分区策略：`docs/DB_INDEX_PARTITION.md`
+另见前后端实现子任务清单：`docs/IMPLEMENTATION_TASKS.md`
+另见 TimescaleDB 参数优化建议：`docs/TIMESCALE_TUNING.md`
+另见整体技术架构文档：`docs/ARCHITECTURE.md`
+另见 Sa-Token 集成说明：`docs/SA_TOKEN.md`
+
 # 3) **功能设计与架构文档（给 Codex 参考）**
 
 ```markdown
@@ -100,5 +149,3 @@
 - **报表与统计模块**：实现任务完成率、设备使用情况、告警统计等功能，生成数据报表并可视化。
 
 ---
-
-这些文档可以作为项目的基础架构参考，Codex 可以根据任务拆解和提示词帮助完成开发工作。如果你希望进一步细化某一模块，或者要拆分更小的开发任务，随时可以告诉我。

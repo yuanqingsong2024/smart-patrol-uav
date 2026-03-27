@@ -73,7 +73,9 @@ const loadSummary = async () => {
              summary.recordings = data.data.recordings || 0;
              summary.totalSize = formatStorageSize(data.data.totalBytes);
         }
-    } catch {}
+    } catch (error) {
+        console.warn("加载媒体概览失败", error);
+    }
 };
 
 const handleUpload = async (file: File, type: 'media' | 'waypoint') => {
@@ -117,7 +119,8 @@ const handleUpload = async (file: File, type: 'media' | 'waypoint') => {
         if (type === 'media') mediaListRef.value?.refresh();
         else waypointListRef.value?.refresh();
 
-    } catch (e) {
+    } catch (error) {
+        console.warn("上传文件失败", error);
         updateTask(id, 0, 'error', 'Upload failed');
     }
 

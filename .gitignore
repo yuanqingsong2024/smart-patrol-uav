@@ -1,0 +1,31 @@
+.DS_Store
+Thumbs.db
+
+# IDE 与编辑器目录
+.idea/
+.vscode/
+*.iml
+
+# OpenCode / agent 工作目录
+.agent/
+.codex/
+
+# 前端依赖与构建产物
+frontend/node_modules/
+frontend/dist/
+
+# 后端构建产物
+backend/platform/target/
+backend/target/
+
+# 通用日志与临时文件
+*.log
+*.tmp
+*.temp
+
+# 本地环境文件
+.env
+.env.*
+
+# 系统缓存目录
+mkdbbrow/
