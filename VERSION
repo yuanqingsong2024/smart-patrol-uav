@@ -1,0 +1,46 @@
+# Smart Patrol UAV Version Information
+# 智巡低空巡查平台版本信息
+
+## Current Version
+
+```
+Version: 0.1.0-SNAPSHOT
+Code Name: MVP (Minimum Viable Product)
+Release Date: 2026-01-27
+```
+
+## Version History
+
+| Version | Date | Status | Notes |
+|---------|------|--------|-------|
+| 0.1.0 | 2026-01-27 | Released | MVP Initial Release |
+
+## Project Information
+
+- **Project**: Smart Patrol UAV - Low-Altitude Inspection Platform
+- **Repository**: https://github.com/yuanqingsong2024/smart-patrol-uav
+- **License**: Apache License 2.0
+
+## Technology Stack
+
+### Backend
+- Java 17+
+- Spring Boot 3.2.5
+- MyBatis-Plus 3.5.5
+- PostgreSQL 15+
+- Redis 7+
+- Kafka 3+
+- Sa-Token 1.38.0
+
+### Frontend
+- Vue.js 3.4.25
+- TypeScript 5.4.5
+- Vite 5.2.8
+- Pinia 2.1.7
+- Vue Router 4.3.2
+
+## Build Information
+
+Build timestamp and other dynamic information is managed through:
+- Backend: `application.yml` → `system.version`
+- Frontend: `package.json` → `version`

@@ -1,0 +1,116 @@
+name: ❓ Question
+description: 关于项目的一般性问题
+title: "[Question] "
+labels: ["question"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## ❓ 问题
+
+        欢迎提问！在提问之前，建议您：
+
+        1. 先查看 [README.md](README.md) 了解项目概况
+        2. 搜索现有 [Issues](https://github.com/yuanqingsong2024/smart-patrol-uav/issues) 看是否已有类似问题
+        3. 查看 [Wiki](https://github.com/<owner>/smart-patrol-uav/wiki) 获取更多信息
+
+        ---
+        ## 问题详情
+
+  - type: textarea
+    id: question
+    attributes:
+      label: 您的问题
+      description: 清晰描述您的问题
+      placeholder: |
+        问题描述：
+        ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 背景信息
+      description: 提供相关的背景信息，帮助我们理解您的问题
+      placeholder: |
+        我正在尝试：
+        环境信息：
+        已尝试的方法：
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题类别
+      options:
+        - General (一般问题)
+        - Setup/Installation (安装配置)
+        - Usage (使用方法)
+        - Development (开发相关)
+        - Deployment (部署问题)
+        - Integration (集成问题)
+        - Documentation (文档问题)
+        - Other (其他)
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境信息
+      description: 提供您的环境配置
+      placeholder: |
+        - 操作系统：
+        - Node.js 版本：
+        - Java 版本：
+        - Docker 版本：
+        - 数据库版本：
+
+  - type: textarea
+    id: relevant-code
+    attributes:
+      label: 相关代码/配置
+      description: 粘贴相关的代码片段或配置文件
+      placeholder: |
+        ```yaml
+        # 您的配置文件
+        ```
+
+        ```java
+        // 相关代码
+        ```
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志
+      description: 粘贴相关的错误日志（如有）
+      placeholder: |
+        ```
+        日志内容
+        ```
+
+  - type: textarea
+    id: attempts
+    attributes:
+      label: 已尝试的解决方法
+      description: 列出您已经尝试过的方法
+      placeholder: |
+        1. 方法1 - 结果
+        2. 方法2 - 结果
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 确认清单
+      options:
+        - label: 我已阅读项目文档
+          required: true
+        - label: 我已搜索现有 Issues 未找到答案
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+
+        > 💡 **提示**：详细的问题描述可以帮助我们更快地为您提供帮助！

@@ -1,0 +1,144 @@
+name: 🚀 Feature Request
+description: 为项目提出新功能或改进建议
+title: "[Feature] "
+labels: ["enhancement"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🚀 功能请求
+
+        感谢您提出功能建议！请详细描述您的想法。
+
+        ---
+        ## 功能描述
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: 功能摘要
+      description: 简洁明了地描述您想要的功能
+      placeholder: |
+        我希望能够...
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题/动机
+      description: 这个功能要解决什么问题？为什么需要它？
+      placeholder: |
+        当前问题：
+        当用户想要...时，他们需要...
+
+        动机：
+        这个功能将帮助用户...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: 建议的解决方案
+      description: 您期望这个功能如何工作？
+      placeholder: |
+        建议的实现方式：
+
+        1. 用户可以...
+        2. 系统将...
+        3. 预期效果...
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 替代方案
+      description: 您考虑过哪些替代方案？
+      placeholder: |
+        替代方案1：
+        替代方案2：
+        为什么不选择这些方案：
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 优先级
+      options:
+        - Low (低 - 锦上添花)
+        - Medium (中 - 有价值但非必需)
+        - High (高 - 重要功能)
+        - Critical (极高 - 核心功能缺失)
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: 影响模块
+      options:
+        - Frontend (前端)
+        - Backend API (后端)
+        - Authentication (认证)
+        - Database (数据库)
+        - Media/Storage (媒体/存储)
+        - Monitoring (监控)
+        - Reports (报表)
+        - System/Config (系统/配置)
+        - Documentation (文档)
+        - Cross-cutting (跨模块)
+
+  - type: textarea
+    id: use-cases
+    attributes:
+      label: 使用场景
+      description: 描述几个具体的使用场景
+      placeholder: |
+        **场景 1**: 作为 [角色]，我想要 [功能]，以便 [收益]。
+
+        **场景 2**: ...
+
+  - type: textarea
+    id: mockups
+    attributes:
+      label: 界面设计/原型
+      description: 如有界面设计或原型，请提供描述或附件链接
+      placeholder: |
+        预期界面：
+        - 页面布局...
+        - 交互流程...
+
+  - type: textarea
+    id: requirements
+    attributes:
+      label: 功能需求（可选）
+      description: 详细的功能需求列表
+      placeholder: |
+        - [ ] 需求1
+        - [ ] 需求2
+
+  - type: textarea
+    id: technical
+    attributes:
+      label: 技术建议（可选）
+      description: 如果您对技术实现有建议，请提供
+      placeholder: |
+        建议的技术栈：
+        可能的实现难点：
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 确认清单
+      options:
+        - label: 这不是重复的功能请求（已搜索现有 Issues）
+          required: true
+        - label: 此功能不涉及安全或隐私问题
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+
+        ## 📝 附加信息
+
+        > 💡 **提示**：详细的说明和具体的使用场景可以帮助维护者更好地理解您的需求。

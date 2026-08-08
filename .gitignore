@@ -5,27 +5,86 @@ Thumbs.db
 .idea/
 .vscode/
 *.iml
+*.ipr
+*.iws
 
 # OpenCode / agent 工作目录
 .agent/
 .codex/
+.codegraph/
+.opencode/
+
+# 项目规则文件（不提交到开源仓库）
+AGENTS.md
+.omo/
 
 # 前端依赖与构建产物
 frontend/node_modules/
 frontend/dist/
+frontend/dist-ssr/
+frontend/coverage/
 
 # 后端构建产物
 backend/platform/target/
 backend/target/
 
+# 测试覆盖率报告
+**/jacoco/
+**/coverage/
+
 # 通用日志与临时文件
 *.log
 *.tmp
 *.temp
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
 
-# 本地环境文件
+# 本地环境文件（重要：不要提交敏感信息）
 .env
-.env.*
+.env.local
+.env.*.local
+.env.dji
 
 # 系统缓存目录
 mkdbbrow/
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Gradle
+.gradle/
+build/
+
+# OS generated files
+.AppleDouble
+.LSOverride
+._*
+
+# Backup files
+*.bak
+*~
+
+# IDE - Eclipse
+.project
+.classpath
+.settings/
+
+# IDE - NetBeans
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+
+# IDE - IntelliJ IDEA
+out/
+
+# IDE - VS Code
+.history/
+
+# Temporary files
+*.swp
+*.swo
+*~

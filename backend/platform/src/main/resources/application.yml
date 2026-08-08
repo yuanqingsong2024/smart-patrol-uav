@@ -129,6 +129,39 @@ algorithm:
         level: MEDIUM
         reason: 实例未上报心跳
 
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+  show-actuator: false
+
+# OpenAPI 配置
+openapi:
+  title: 智巡低空巡查平台 API
+  version: 0.1.0
+  description: |
+    Smart Patrol UAV - Low-Altitude Inspection Platform REST API Documentation
+
+    ## 核心能力
+    - 设备管理：飞行器、Dock、厂商管理
+    - 航线管理：航线创建、航点管理、预演
+    - 任务调度：计划管理、任务派发、生命周期
+    - 实时监控：视频流、遥测、轨迹跟踪
+    - 媒体管理：资源存储、预览、上传
+    - 告警系统：告警聚合、处理、统计
+    - 报表统计：巡检报告、趋势分析、导出
+
+    ## 认证说明
+    - 使用 Sa-Token 进行认证
+    - 请求头: Authorization: Bearer <token>
+    - 登录接口: POST /api/auth/login
+
 report:
   default-window-days: ${REPORT_DEFAULT_WINDOW_DAYS:7}
   cache-ttl-seconds: ${REPORT_CACHE_TTL_SECONDS:30}

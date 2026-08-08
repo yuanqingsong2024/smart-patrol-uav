@@ -1,0 +1,60 @@
+# EditorConfig is awesome: https://EditorConfig.org
+
+# top-most EditorConfig file
+root = true
+
+# Unix-style newlines with a newline ending every file
+[*]
+end_of_line = lf
+insert_final_newline = true
+charset = utf-8
+trim_trailing_whitespace = true
+
+# TypeScript, JavaScript, Vue, Java, XML
+[*.{ts,js,vue,java,xml,yml,yaml,json}]
+indent_style = space
+
+# 各语言缩进大小
+[*.{ts,js,vue}]
+indent_size = 2
+
+[*.{java,xml,yml,yaml}]
+indent_size = 4
+
+[*.json]
+indent_size = 2
+
+# Markdown
+[*.md]
+trim_trailing_whitespace = false
+indent_size = 2
+
+# Makefile
+[Makefile]
+indent_style = tab
+
+# YAML 文件
+[*.{yml,yaml}]
+indent_size = 2
+
+# SQL 文件
+[*.sql]
+indent_size = 4
+
+# Shell 脚本
+[*.sh]
+indent_size = 2
+end_of_line = lf
+
+# PowerShell 脚本
+[*.ps1]
+indent_size = 2
+end_of_line = crlf
+
+# Windows 批处理文件
+[*.bat]
+end_of_line = crlf
+
+# 图片和二进制文件
+[*.{png,jpg,jpeg,gif,ico,svg,woff,woff2,ttf,eot}]
+insert_final_newline = false
